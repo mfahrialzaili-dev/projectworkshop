@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Owner — Kopi Kawi</title>
+    <style>
+      :root {
+        --bg: #f5f2ec;
+        --paper: #fffdf9;
+        --ink: #28251f;
+        --muted: #777268;
+        --line: #e8e1d6;
+        --accent: #895b35;
+        --accent2: #c58c52;
+        --green: #446d55;
+        --soft: #eee7dc;
+        --red: #a34e40;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: auto;
+        padding: 28px 26px 42px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 22px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .brand {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+      }
+      .mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: var(--ink);
+        color: #f6e8d5;
+        display: grid;
+        place-items: center;
+        font-family: Georgia, serif;
+        font-size: 24px;
+      }
+      .brand h1 {
+        font:
+          600 28px/1.1 Georgia,
+          serif;
+        margin: 0;
+      }
+      .sub {
+        color: var(--muted);
+        margin-top: 7px;
+        font-size: 13px;
+      }
+      .meta {
+        text-align: right;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .meta strong {
+        color: var(--ink);
+        display: block;
+        font-size: 13px;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin: 22px 0 16px;
+      }
+      .toolbar p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .filter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px 12px;
+      }
+      .filter label {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .filter select {
+        font: inherit;
+        color: var(--ink);
+        background: transparent;
+        border: 0;
+        outline: 0;
+        font-weight: 700;
+        min-width: 125px;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 19px;
+        box-shadow: 0 5px 18px rgba(52, 41, 26, 0.035);
+      }
+      .kpi .label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .kpi .value {
+        font:
+          600 30px/1.2 Georgia,
+          serif;
+        margin-top: 9px;
+        letter-spacing: -0.03em;
+      }
+      .kpi .foot {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 7px;
+      }
+      .kpi .accent {
+        color: var(--accent);
+      }
+      .kpi .good {
+        color: var(--green);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin: 26px 2px 12px;
+        gap: 12px;
+      }
+      .section-head h2 {
+        font:
+          600 20px Georgia,
+          serif;
+        margin: 0;
+      }
+      .section-head p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+        text-align: right;
+      }
+      .charts {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 14px;
+      }
+      .chart-card h3 {
+        font:
+          600 16px Georgia,
+          serif;
+        margin: 0;
+      }
+      .chart-card .note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 4px 0 14px;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 11px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      .chart {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+      .axis {
+        font-size: 10px;
+        fill: #817b70;
+      }
+      .gridline {
+        stroke: #eee8df;
+        stroke-width: 1;
+      }
+      .line1 {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .line2 {
+        fill: none;
+        stroke: var(--green);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 5 4;
+      }
+      .point {
+        stroke: var(--paper);
+        stroke-width: 2;
+      }
+      .branchbars {
+        display: grid;
+        gap: 15px;
+        margin-top: 18px;
+      }
+      .branchbar .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      .branchbar .name {
+        font-weight: 700;
+      }
+      .branchbar .num {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        height: 10px;
+        background: #eee8df;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #a87343, #d7ad79);
+      }
+      .branchbar.low .fill {
+        background: #a75a48;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 12px;
+      }
+      .table th {
+        text-align: right;
+        padding: 11px 10px;
+        color: var(--muted);
+        font-weight: 700;
+        border-bottom: 1px solid var(--line);
+        background: #faf7f1;
+      }
+      .table td {
+        text-align: right;
+        padding: 12px 10px;
+        border-bottom: 1px solid #f0ebe3;
+        font-variant-numeric: tabular-nums;
+      }
+      .table th:first-child,
+      .table td:first-child {
+        text-align: left;
+      }
+      .table td:first-child {
+        font-weight: 700;
+      }
+      .table tr.priority {
+        background: #fbf3ed;
+      }
+      .table tr:last-child td {
+        border-bottom: 0;
+      }
+      .rank {
+        display: inline-block;
+        color: var(--muted);
+        font-weight: 500;
+        margin-right: 7px;
+      }
+      .decision {
+        margin-top: 16px;
+        background: #28251f;
+        color: #f8f1e8;
+        border-radius: 16px;
+        padding: 22px 23px;
+      }
+      .decision .eyebrow {
+        color: #d9ae7b;
+      }
+      .decision h2 {
+        font:
+          600 21px Georgia,
+          serif;
+        margin: 5px 0 14px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .step {
+        border-left: 2px solid #8d6847;
+        padding-left: 12px;
+      }
+      .step b {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #d9ae7b;
+      }
+      .step p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: #eee3d6;
+      }
+      .caveat {
+        margin-top: 15px;
+        padding: 14px 16px;
+        border: 1px solid #e6d7c6;
+        background: #fbf5ed;
+        border-radius: 12px;
+        color: #65584a;
+        font-size: 12px;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: 22px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      @media (max-width: 850px) {
+        .charts {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          flex-direction: column;
+        }
+        .meta {
+          text-align: left;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .kpi .value {
+          font-size: 25px;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 18px 13px 30px;
+        }
+        .brand h1 {
+          font-size: 23px;
+        }
+        .toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .kpis {
+          grid-template-columns: 1fr;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .section-head p {
+          text-align: left;
+        }
+        .card {
+          padding: 15px;
+        }
+        .footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div>
+          <div class="brand">
+            <div class="mark">K</div>
+            <div>
+              <div class="eyebrow">Kopi Kawi · Business Intelligence</div>
+              <h1>Owner Performance Overview</h1>
+            </div>
+          </div>
+          <div class="sub">
+            Dasar evaluasi cabang untuk perencanaan 2027 · Data Januari–November
+            2026
+          </div>
+        </div>
+        <div class="meta">
+          <strong>OWNER DASHBOARD</strong>5 cabang · 16 produk · Malang<br />Data
+          sintetis untuk simulasi studi kasus
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p>Ringkasan keuangan dan perbandingan performa cabang.</p>
+        <div class="filter">
+          <label for="month">FILTER KPI</label
+          ><select id="month" aria-label="Pilih bulan">
+            <option value="all">Semua periode</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="kpis">
+        <article class="card kpi">
+          <div class="label">Pendapatan</div>
+          <div class="value accent" id="revenue">Rp100.825.000</div>
+          <div class="foot" id="revenueFoot">Akumulasi 11 bulan</div>
+        </article>
+        <article class="card kpi">
+          <div class="label">Laba kotor</div>
+          <div class="value good" id="profit">Rp66.871.000</div>
+          <div class="foot" id="profitFoot">
+            Belum dikurangi biaya operasional
+          </div>
+        </article>
+        <article class="card kpi">
+          <div class="label">Margin kotor</div>
+          <div class="value" id="margin">66,3%</div>
+          <div class="foot" id="marginFoot">Laba kotor ÷ pendapatan</div>
+        </article>
+      </section>
+
+      <div class="section-head">
+        <h2>Tren penjualan</h2>
+        <p>Filter bulan mengubah KPI di atas dan menyorot bulan terkait.</p>
+      </div>
+      <section class="charts">
+        <article class="card chart-card">
+          <h3>Pendapatan dan laba kotor per bulan</h3>
+          <div class="note">Rupiah · Januari–November 2026</div>
+          <svg
+            id="monthlyChart"
+            class="chart"
+            viewBox="0 0 650 270"
+            role="img"
+            aria-label="Grafik tren pendapatan dan laba kotor per bulan"
+          ></svg>
+          <div class="legend">
+            <span
+              ><i class="dot" style="background: #895b35"></i>Pendapatan</span
+            ><span
+              ><i class="dot" style="background: #446d55"></i>Laba kotor</span
+            ><span>● Bulan pilihan</span>
+          </div>
+        </article>
+        <article class="card chart-card">
+          <h3 id="branchChartTitle">Laba kotor per bulan aktif</h3>
+          <div class="note" id="branchChartNote">
+            Perbandingan cabang yang disetarakan berdasarkan masa aktif.
+          </div>
+          <div id="branchBars" class="branchbars"></div>
+          <div class="caveat" style="margin-top: 20px">
+            Araya baru beroperasi sejak 6 Juni 2026. Karena itu, perbandingan
+            menggunakan rata-rata per bulan aktif, bukan total kumulatif.
+          </div>
+        </article>
+      </section>
+
+      <div class="section-head">
+        <h2>Perbandingan cabang</h2>
+        <p>Periode penuh Januari–November 2026 · tidak mengikuti filter KPI.</p>
+      </div>
+      <article class="card table-wrap">
+        <table class="table">
+          <thead id="branchTableHead">
+            <tr>
+              <th>Cabang</th>
+              <th>Pendapatan</th>
+              <th>Laba kotor</th>
+              <th>Margin</th>
+              <th>Bulan aktif</th>
+              <th>Pendapatan / bulan</th>
+              <th>Laba / bulan</th>
+            </tr>
+          </thead>
+          <tbody id="branchTable"></tbody>
+        </table>
+      </article>
+
+      <section class="decision">
+        <div class="eyebrow">Usulan keputusan · What → So What → Now What</div>
+        <h2>
+          Prioritaskan evaluasi kinerja cabang Sawojajar pada Triwulan I 2027.
+        </h2>
+        <div class="steps">
+          <div class="step">
+            <b>What · Fakta data</b>
+            <p>
+              Sawojajar menghasilkan laba kotor rata-rata
+              <strong>Rp849.773 per bulan aktif</strong>, terendah di antara
+              lima cabang. Angka ini sekitar
+              <strong>36,5% di bawah</strong> rata-rata seluruh cabang per bulan
+              aktif (Rp1.337.420).
+            </p>
+          </div>
+          <div class="step">
+            <b>So What · Arti bisnis</b>
+            <p>
+              Cabang ini layak menjadi prioritas pemeriksaan kinerja. Namun
+              margin kotornya <strong>66,3%</strong>, masih sejalan dengan
+              cabang lain (sekitar 66,1%–66,8%). Selisih laba kotor lebih
+              mungkin perlu ditelusuri dari sisi pendapatan/volume atau bauran
+              penjualan; penyebabnya belum terbukti.
+            </p>
+          </div>
+          <div class="step">
+            <b>Now What · Tindakan</b>
+            <p>
+              Pada Jan–Mar 2027, lakukan evaluasi bulanan Sawojajar: periksa
+              transaksi, produk, kanal penjualan, jam ramai, dan biaya
+              operasional aktual. Tetapkan tindakan perbaikan setelah
+              penyebabnya terverifikasi; jangan mengambil keputusan penutupan
+              cabang hanya dari sampel ini.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="caveat">
+        <strong>Batasan dan kualitas data.</strong> Dataset merupakan sampel
+        sintetis 4.154 baris untuk periode Jan–Nov 2026, bukan seluruh
+        penjualan. Dari data mentah, 295 baris duplikat persis dihapus dan 27
+        baris tanpa qty dibuang sesuai aturan resmi. Dampak maksimum
+        ketidakpastian qty pada pendapatan berada dalam rentang
+        Rp100.825.000–Rp102.469.000; urutan cabang per bulan aktif tidak berubah
+        pada kedua ujung rentang. Laba yang ditampilkan adalah laba kotor, belum
+        dikurangi sewa, gaji, dan biaya lain. Grafik tren menampilkan 11 bulan,
+        sedangkan tabel dan perbandingan cabang memakai periode penuh.
+      </div>
+
+      <footer class="footer">
+        <span
+          >Sumber: checkpoints/clean_data.csv · checkpoints/metrics.md · skill
+          kpi-validator</span
+        ><span>Dashboard Owner · Kopi Kawi · Studi Kasus TechSpire 2026</span>
+      </footer>
+    </div>
+    <script>
+      const MONTHS = [
+        {
+          m: "2026-01",
+          label: "Jan 2026",
+          revenue: 8554000,
+          profit: 5703500,
+          trx: 200,
+        },
+        {
+          m: "2026-02",
+          label: "Feb 2026",
+          revenue: 5221000,
+          profit: 3492000,
+          trx: 133,
+        },
+        {
+          m: "2026-03",
+          label: "Mar 2026",
+          revenue: 6941000,
+          profit: 4609000,
+          trx: 159,
+        },
+        {
+          m: "2026-04",
+          label: "Apr 2026",
+          revenue: 7897000,
+          profit: 5239000,
+          trx: 179,
+        },
+        {
+          m: "2026-05",
+          label: "Mei 2026",
+          revenue: 8629000,
+          profit: 5727500,
+          trx: 193,
+        },
+        {
+          m: "2026-06",
+          label: "Jun 2026",
+          revenue: 9718000,
+          profit: 6450000,
+          trx: 217,
+        },
+        {
+          m: "2026-07",
+          label: "Jul 2026",
+          revenue: 9630000,
+          profit: 6407500,
+          trx: 204,
+        },
+        {
+          m: "2026-08",
+          label: "Agu 2026",
+          revenue: 10313000,
+          profit: 6815500,
+          trx: 235,
+        },
+        {
+          m: "2026-09",
+          label: "Sep 2026",
+          revenue: 12505000,
+          profit: 8259500,
+          trx: 270,
+        },
+        {
+          m: "2026-10",
+          label: "Okt 2026",
+          revenue: 10716000,
+          profit: 7085000,
+          trx: 263,
+        },
+        {
+          m: "2026-11",
+          label: "Nov 2026",
+          revenue: 10701000,
+          profit: 7082500,
+          trx: 242,
+        },
+      ];
+      const BRANCH_MONTH = [
+        ["2026-01", "Soekarno Hatta", 2232000, 1490000, 47],
+        ["2026-01", "Kayutangan", 2244000, 1516500, 52],
+        ["2026-01", "Dinoyo", 2607000, 1733500, 66],
+        ["2026-01", "Sawojajar", 1471000, 963500, 35],
+        ["2026-02", "Dinoyo", 1887000, 1260000, 46],
+        ["2026-02", "Soekarno Hatta", 1456000, 975000, 38],
+        ["2026-02", "Kayutangan", 1171000, 783000, 30],
+        ["2026-02", "Sawojajar", 707000, 474000, 19],
+        ["2026-03", "Dinoyo", 2010000, 1341000, 46],
+        ["2026-03", "Sawojajar", 1205000, 799000, 32],
+        ["2026-03", "Soekarno Hatta", 2500000, 1645000, 59],
+        ["2026-03", "Kayutangan", 1226000, 824000, 22],
+        ["2026-04", "Kayutangan", 1813000, 1213000, 38],
+        ["2026-04", "Dinoyo", 2822000, 1864000, 65],
+        ["2026-04", "Soekarno Hatta", 1864000, 1234000, 46],
+        ["2026-04", "Sawojajar", 1398000, 928000, 30],
+        ["2026-05", "Dinoyo", 3185000, 2120500, 74],
+        ["2026-05", "Soekarno Hatta", 2223000, 1479500, 48],
+        ["2026-05", "Sawojajar", 1203000, 789500, 25],
+        ["2026-05", "Kayutangan", 2018000, 1338000, 46],
+        ["2026-06", "Soekarno Hatta", 1511000, 1014000, 39],
+        ["2026-06", "Dinoyo", 2682000, 1766500, 57],
+        ["2026-06", "Kayutangan", 2371000, 1577000, 49],
+        ["2026-06", "Sawojajar", 1154000, 766500, 28],
+        ["2026-06", "Araya", 2000000, 1326000, 44],
+        ["2026-07", "Kayutangan", 3206000, 2147000, 62],
+        ["2026-07", "Araya", 1658000, 1088000, 37],
+        ["2026-07", "Soekarno Hatta", 1670000, 1117500, 38],
+        ["2026-07", "Dinoyo", 1713000, 1132000, 37],
+        ["2026-07", "Sawojajar", 1383000, 923000, 30],
+        ["2026-08", "Dinoyo", 2227000, 1469500, 51],
+        ["2026-08", "Araya", 2356000, 1551500, 51],
+        ["2026-08", "Soekarno Hatta", 2626000, 1729000, 60],
+        ["2026-08", "Kayutangan", 1729000, 1157000, 39],
+        ["2026-08", "Sawojajar", 1375000, 908500, 34],
+        ["2026-09", "Araya", 1601000, 1054000, 40],
+        ["2026-09", "Dinoyo", 4188000, 2767000, 88],
+        ["2026-09", "Sawojajar", 1368000, 905500, 30],
+        ["2026-09", "Soekarno Hatta", 3266000, 2149000, 68],
+        ["2026-09", "Kayutangan", 2082000, 1384000, 44],
+        ["2026-10", "Araya", 1274000, 847000, 33],
+        ["2026-10", "Soekarno Hatta", 3164000, 2084500, 71],
+        ["2026-10", "Dinoyo", 3323000, 2189000, 80],
+        ["2026-10", "Kayutangan", 1560000, 1030500, 42],
+        ["2026-10", "Sawojajar", 1395000, 934000, 37],
+        ["2026-11", "Araya", 2067000, 1374000, 49],
+        ["2026-11", "Kayutangan", 1889000, 1254500, 43],
+        ["2026-11", "Dinoyo", 2914000, 1921500, 67],
+        ["2026-11", "Sawojajar", 1439000, 956000, 29],
+        ["2026-11", "Soekarno Hatta", 2392000, 1576500, 54],
+      ].map(([month, name, revenue, profit, transactions]) => ({
+        month,
+        name,
+        revenue,
+        profit,
+        transactions,
+        margin: profit / revenue,
+      }));
+      const BRANCHES = [
+        {
+          name: "Dinoyo",
+          revenue: 29558000,
+          profit: 19564500,
+          margin: 0.661902,
+          months: 11,
+        },
+        {
+          name: "Soekarno Hatta",
+          revenue: 24904000,
+          profit: 16494000,
+          margin: 0.662303,
+          months: 11,
+        },
+        {
+          name: "Kayutangan",
+          revenue: 21309000,
+          profit: 14224500,
+          margin: 0.667535,
+          months: 11,
+        },
+        {
+          name: "Sawojajar",
+          revenue: 14098000,
+          profit: 9347500,
+          margin: 0.663037,
+          months: 11,
+        },
+        {
+          name: "Araya",
+          revenue: 10956000,
+          profit: 7240500,
+          margin: 0.660871,
+          months: 6,
+        },
+      ].map((b) => ({
+        ...b,
+        revMonth: b.revenue / b.months,
+        profitMonth: b.profit / b.months,
+      }));
+      const fmtRp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
+      const fmtPct = (n) =>
+        (n * 100).toLocaleString("id-ID", {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        }) + "%";
+      const $ = (id) => document.getElementById(id);
+      const sel = $("month");
+      MONTHS.forEach((x) => {
+        const o = document.createElement("option");
+        o.value = x.m;
+        o.textContent = x.label;
+        sel.appendChild(o);
+      });
+      function renderKpis() {
+        const v = sel.value,
+          rows = v === "all" ? MONTHS : MONTHS.filter((x) => x.m === v);
+        const rev = rows.reduce((a, x) => a + x.revenue, 0),
+          prof = rows.reduce((a, x) => a + x.profit, 0),
+          mar = prof / rev;
+        $("revenue").textContent = fmtRp(rev);
+        $("profit").textContent = fmtRp(prof);
+        $("margin").textContent = fmtPct(mar);
+        const period = v === "all" ? "Akumulasi 11 bulan" : rows[0].label;
+        $("revenueFoot").textContent =
+          period +
+          " · " +
+          rows.reduce((a, x) => a + x.trx, 0).toLocaleString("id-ID") +
+          " transaksi";
+        $("profitFoot").textContent =
+          v === "all"
+            ? "Belum dikurangi biaya operasional"
+            : "Laba kotor untuk bulan terpilih";
+        $("marginFoot").textContent = "Laba kotor ÷ pendapatan · " + period;
+      }
+      function drawMonthly() {
+        const svg = $("monthlyChart"),
+          W = 650,
+          H = 270,
+          L = 52,
+          R = 16,
+          T = 15,
+          B = 42,
+          iw = W - L - R,
+          ih = H - T - B,
+          max = 13000000;
+        const x = (i) => L + i * (iw / (MONTHS.length - 1)),
+          y = (v) => T + ih - (v / max) * ih;
+        let s = "";
+        [0, 3, 6, 9, 12].forEach((v) => {
+          const yy = y(v * 1e6);
+          s += `<line class="gridline" x1="${L}" y1="${yy}" x2="${W - R}" y2="${yy}"/><text class="axis" x="${L - 8}" y="${yy + 4}" text-anchor="end">${v === 0 ? "0" : v + " jt"}</text>`;
+        });
+        const active =
+          sel.value === "all" ? -1 : MONTHS.findIndex((a) => a.m === sel.value);
+        if (active >= 0)
+          s += `<rect x="${x(active) - 17}" y="${T}" width="34" height="${ih}" rx="8" fill="#f2e8d9"/>`;
+        const path = (k) =>
+          MONTHS.map((a, i) => (i ? "L" : "M") + x(i) + "," + y(a[k])).join(
+            " ",
+          );
+        s += `<path class="line1" d="${path("revenue")}"/><path class="line2" d="${path("profit")}"/>`;
+        MONTHS.forEach((a, i) => {
+          s += `<circle class="point" cx="${x(i)}" cy="${y(a.revenue)}" r="${i === active ? 5 : 3.5}" fill="#895b35"/><circle class="point" cx="${x(i)}" cy="${y(a.profit)}" r="${i === active ? 5 : 3.5}" fill="#446d55"/><text class="axis" x="${x(i)}" y="${H - 15}" text-anchor="middle">${a.label.split(" ")[0]}</text>`;
+        });
+        svg.innerHTML = s;
+      }
+      function drawBranches() {
+        const chosen = sel.value;
+        let data, title, note;
+        if (chosen === "all") {
+          data = [...BRANCHES].map((b) => ({
+            name: b.name,
+            value: b.profitMonth,
+          }));
+          title = "Laba kotor per bulan aktif";
+          note =
+            "Perbandingan periode penuh, disetarakan berdasarkan masa aktif.";
+        } else {
+          data = BRANCH_MONTH.filter((x) => x.month === chosen).map((x) => ({
+            name: x.name,
+            value: x.profit,
+          }));
+          title =
+            "Laba kotor per cabang · " +
+            MONTHS.find((x) => x.m === chosen).label;
+          note =
+            "Perbandingan khusus bulan terpilih. Cabang tanpa transaksi pada bulan ini tidak ditampilkan.";
+        }
+        const max = Math.max(...data.map((x) => x.value));
+        $("branchChartTitle").textContent = title;
+        $("branchChartNote").textContent = note;
+        $("branchBars").innerHTML = data
+          .sort((a, b) => b.value - a.value)
+          .map(
+            (b) =>
+              `<div class="branchbar ${b.name === "Sawojajar" ? "low" : ""}"><div class="row"><span class="name">${b.name}</span><span class="num">${fmtRp(b.value)} ${chosen === "all" ? "/ bulan" : "/ bulan"}</span></div><div class="track"><div class="fill" style="width:${(b.value / max) * 100}%"></div></div></div>`,
+          )
+          .join("");
+      }
+      function drawTable() {
+        const chosen = sel.value;
+        if (chosen === "all") {
+          $("branchTableHead").innerHTML =
+            "<tr><th>Cabang</th><th>Pendapatan</th><th>Laba kotor</th><th>Margin</th><th>Bulan aktif</th><th>Pendapatan / bulan</th><th>Laba / bulan</th></tr>";
+          const sorted = [...BRANCHES].sort(
+            (a, b) => b.profitMonth - a.profitMonth,
+          );
+          $("branchTable").innerHTML = sorted
+            .map(
+              (b, i) =>
+                `<tr class="${b.name === "Sawojajar" ? "priority" : ""}"><td><span class="rank">${i + 1}</span>${b.name}${b.name === "Sawojajar" ? " · prioritas evaluasi" : ""}</td><td>${fmtRp(b.revenue)}</td><td>${fmtRp(b.profit)}</td><td>${fmtPct(b.margin)}</td><td>${b.months}</td><td>${fmtRp(b.revMonth)}</td><td>${fmtRp(b.profitMonth)}</td></tr>`,
+            )
+            .join("");
+        } else {
+          $("branchTableHead").innerHTML =
+            "<tr><th>Cabang</th><th>Pendapatan</th><th>Laba kotor</th><th>Margin</th><th>Transaksi</th></tr>";
+          const chosenRows = BRANCH_MONTH.filter(
+            (x) => x.month === chosen,
+          ).sort((a, b) => b.profit - a.profit);
+          $("branchTable").innerHTML = chosenRows
+            .map(
+              (b, i) =>
+                `<tr><td><span class="rank">${i + 1}</span>${b.name}</td><td>${fmtRp(b.revenue)}</td><td>${fmtRp(b.profit)}</td><td>${fmtPct(b.margin)}</td><td>${b.transactions.toLocaleString("id-ID")}</td></tr>`,
+            )
+            .join("");
+        }
+      }
+      function render() {
+        renderKpis();
+        drawMonthly();
+        drawBranches();
+        drawTable();
+      }
+      sel.addEventListener("change", render);
+      render();
+    </script>
+  </body>
+</html>
