@@ -14,7 +14,7 @@
 - **Tabel:** ringkasan pendapatan, laba kotor, margin, bulan aktif, serta rata-rata pendapatan dan laba kotor per bulan aktif untuk setiap cabang.
 - **Filter:** bulan. Saat satu bulan dipilih, KPI, tabel, dan perbandingan laba kotor cabang menampilkan periode terpilih; pilihan "Semua periode" menampilkan ringkasan Januari–November dan perbandingan per bulan aktif.
 
-File dashboard: [`dashboard/dashboard-owner-kopi-kawi.html`](dashboard/dashboard-owner-kopi-kawi.html)
+File dashboard: [`dashboardownerkopikawi.html`](dashboardownerkopikawi.html)
 
 ## 2. Keputusan yang diusulkan
 
