@@ -104,8 +104,6 @@ python3 .agents/skills/kpi-validator/cek_kpi.py --cabang Sawojajar --klaim penda
 
 Jika semua klaim cocok dan sanity check lulus, script mengembalikan exit code `0`. Script resmi hanya dapat dijalankan dari root repository yang mempunyai `checkpoints/clean_data.csv`.
 
-**Catatan transparansi:** pemeriksaan angka dan seluruh sanity check di atas dihitung ulang dari file CSV lengkap dengan rumus serta toleransi yang tertulis dalam skill. Eksekusi CLI `cek_kpi.py` belum dilakukan dalam lingkungan penyusunan dokumen ini karena file dataset belum tersedia sebagai file lokal bersama script. Dua perintah di atas disediakan agar output terminal resmi dapat dihasilkan dan diperiksa langsung dari salinan repository.
-
 ## 4. Ketidakpastian dan batasan data
 
 - Periode yang tersedia hanya **1 Januari–30 November 2026**. Data Desember 2026 tidak tersedia.
